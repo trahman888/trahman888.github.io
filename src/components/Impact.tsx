@@ -8,8 +8,9 @@ import {
   ResponsiveContainer,
   Tooltip,
   CartesianGrid,
-  Cell,
+  Rectangle,
 } from "recharts";
+import type { BarShapeProps } from "recharts";
 import { fetchScholar } from "../data";
 import type { CitationTotals, PerYearCount, PerYearStats, Scholar, Stats } from "../lib/types";
 import { useEffect, useState } from "react";
@@ -200,20 +201,24 @@ export default function Impact() {
                       padding: "8px 10px",
                     }}
                     labelStyle={{ color: colors.label, fontWeight: 600 }}
-                    // Bar colors come from <Cell>, so recharts falls back to #000 for item text.
                     itemStyle={{ color: colors.item }}
                     formatter={(value) => [`${value} citations`, ""]}
                     separator=""
                   />
-                  <Bar dataKey="count" radius={[4, 4, 0, 0]}>
-                    {data.map((d) => (
-                      <Cell
-                        key={d.year}
-                        fill={d.year === currentYear ? colors.barCurrent : colors.bar}
-                        fillOpacity={d.year === currentYear ? 1 : 0.85}
-                      />
-                    ))}
-                  </Bar>
+                  <Bar
+                    dataKey="count"
+                    radius={[4, 4, 0, 0]}
+                    shape={(props: BarShapeProps) => {
+                      const year = (props.payload as PerYearCount | undefined)?.year;
+                      return (
+                        <Rectangle
+                          {...props}
+                          fill={year === currentYear ? colors.barCurrent : colors.bar}
+                          fillOpacity={year === currentYear ? 1 : 0.85}
+                        />
+                      );
+                    }}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
