@@ -112,7 +112,7 @@ function PublicationDetail({ publication }: { publication: Publication }) {
                   className={[
                     "inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium border cursor-pointer transition-colors",
                     isActive
-                      ? "bg-slate-900 text-white border-slate-900"
+                      ? "bg-[var(--accent)] text-white border-[var(--accent)]"
                       : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:text-slate-900",
                   ].join(" ")}
                 >

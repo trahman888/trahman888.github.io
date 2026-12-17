@@ -64,7 +64,7 @@ export default function About() {
                   <div className="flex-shrink-0 mt-1.5">
                     <span
                       className={`block w-1.5 h-1.5 rounded-full ${
-                        a.current ? "bg-slate-900" : "bg-slate-300"
+                        a.current ? "bg-[var(--accent)]" : "bg-slate-300"
                       }`}
                     />
                   </div>

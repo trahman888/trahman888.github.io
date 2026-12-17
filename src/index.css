@@ -3,6 +3,12 @@
 /* Dark mode is class-based: `dark` on <html> (see ThemeProvider + inline script in index.html). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --accent: #d55c51;
+  --accent-hover: #c44d43;
+  --accent-soft: #d55c5114;
+}
+
 /*
  * Dark theme = remapped palette. The site is built almost entirely from Tailwind's
  * `white` + `slate-*` colors, so in dark mode we invert that scale instead of adding

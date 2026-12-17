@@ -28,7 +28,7 @@ const CHART_COLORS = {
     tooltipShadow: "0 4px 16px -8px rgba(15,23,42,0.12)",
     label: "#0F172A",
     item: "#000000", // recharts' previous default — keeps light mode unchanged
-    barCurrent: "#0F172A",
+    barCurrent: "#d55c51",
     bar: "#1E293B",
   },
   dark: {
@@ -41,7 +41,7 @@ const CHART_COLORS = {
     tooltipShadow: "0 4px 16px -8px rgba(0,0,0,0.6)",
     label: "#F1F5F9",
     item: "#CBD5E1",
-    barCurrent: "#F1F5F9",
+    barCurrent: "#d55c51",
     bar: "#CBD5E1",
   },
 } as const;

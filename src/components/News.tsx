@@ -59,7 +59,7 @@ export default function News() {
               className="mb-10 ml-6 sm:ml-8 group last:mb-0"
               data-testid={`news-item-${idx}`}
             >
-              <span className="absolute w-3 h-3 bg-white border-2 border-slate-300 rounded-full -left-[6.5px] mt-1.5 group-hover:border-slate-900 transition-colors" />
+              <span className="absolute w-3 h-3 bg-white border-2 border-slate-300 rounded-full -left-[6.5px] mt-1.5 group-hover:border-[var(--accent)] transition-colors" />
               <time className="block text-xs font-medium uppercase tracking-[0.14em] text-slate-500 mb-1.5">
                 {item.date}
               </time>
@@ -88,7 +88,7 @@ export default function News() {
             <button
               type="button"
               onClick={handleToggleNews}
-              className="rounded-full border border-slate-300 bg-white cursor-pointer px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900 -mt-4"
+              className="rounded-full border border-slate-300 bg-white cursor-pointer px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] -mt-4"
               aria-expanded={visibleCount >= news.length}
             >
               {hasMoreNews ? "Show more" : "Show less"}
