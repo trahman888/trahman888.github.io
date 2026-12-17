@@ -74,7 +74,7 @@ export default function Publications({ page = "home" }: { page?: "home" | "publi
                 onClick={() => setFilter(c)}
                 data-testid={`filter-${cat.toLowerCase().replace(/\s+/g, "-")}`}
                 className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium border cursor-pointer transition-colors ${isActive
-                  ? "bg-[var(--accent)] text-white border-[var(--accent)]"
+                  ? "bg-[var(--accent)] text-white border-[var(--accent)] hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)]"
                   : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:text-slate-900"
                   }`}
               >
@@ -98,37 +98,30 @@ export default function Publications({ page = "home" }: { page?: "home" | "publi
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.3, delay: idx * 0.03 }}
-                  className={`publication-card group relative flex flex-col sm:flex-row gap-5 sm:gap-6 border bg-white rounded-xl p-5 sm:p-6 hover:-translate-y-[1px] transition-all duration-200 ${hasFirstAuthor
-                    ? "border-[var(--accent)] sm:border-l-4 sm:border-t-0 sm:border-r-0 sm:border-b-0"
-                    : "border-slate-200 hover:border-slate-300"
+                  className={`publication-card group relative flex flex-col sm:flex-row gap-4 sm:gap-5 border bg-white rounded-lg p-5 sm:p-6 transition-colors duration-200 hover:border-slate-300 ${hasFirstAuthor
+                    ? "border-slate-200 border-l-4 border-l-[var(--accent)]"
+                    : "border-slate-200"
                     }`}
                   data-testid={`publication-card-${idx}`}
                 >
                   <PublicationThumb pub={pub} idx={idx} />
 
                   <div className="flex-1 flex flex-col gap-2 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span
-                        className="popup inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-900 text-white tracking-wide"
+                        className="popup text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600"
                         data-testid={`pub-venue-${idx}`}
                         data-title={pub.venue}
                       >
                         {pub.venueShort}
                       </span>
-                      {hasFirstAuthor && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)]">
-                          First author
-                        </span>
-                      )}
-                      <span className="text-xs text-slate-500 font-medium">
+                      <span className="text-slate-300" aria-hidden="true">·</span>
+                      <span className="text-xs font-medium tabular-nums text-slate-500">
                         {pub.year}
                       </span>
-                      {filter !== "All" ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/60">
-                          {filter}
-                        </span>
-                      ) : pub.categories.map((cat, i) => (
-                        <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200/60">
+                      {(filter !== "All" ? [filter] : pub.categories).map((cat, i) => (
+                        <span key={`${cat}-${i}`} className="text-[11px] text-slate-500">
+                          <span className="mr-2 text-slate-300" aria-hidden="true">·</span>
                           {cat}
                         </span>
                       ))}
