@@ -69,11 +69,11 @@ export default function Navbar({ page }: { page?: string }) {
             scrollTo("top");
             setOpen(false);
           }}
-          className="text-sm font-semibold tracking-tight text-slate-900 hover:text-slate-700 transition-colors"
+          className="text-sm font-semibold text-left tracking-tight text-slate-900 hover:text-slate-700 transition-colors"
           data-testid="nav-home-link"
         >
           {profile.name}
-          <span className="ml-2 text-slate-400 font-normal hidden sm:inline">
+          <span className="ml-2 text-slate-400 font-normal hidden sm:inline-block">
             · Research Scientist
           </span>
         </button>
