@@ -1,6 +1,7 @@
 import { motion, type MotionNodeAnimationOptions } from "framer-motion";
 import { Mail, Linkedin, GraduationCap, FileText, ArrowDown } from "lucide-react";
 import { profile } from "../data";
+import HeroName from "./HeroName";
 
 const fade = (delay = 0): MotionNodeAnimationOptions => ({
   initial: { opacity: 0, y: 16 },
@@ -32,7 +33,7 @@ export default function Hero() {
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.05]"
               data-testid="hero-name"
             >
-              {profile.name}
+              <HeroName name={profile.name} />
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">

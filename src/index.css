@@ -55,6 +55,20 @@ html.dark body {
   color: var(--color-slate-900);
 }
 
+.hero-name-text {
+  background: linear-gradient(
+    to bottom,
+    var(--color-slate-900) 0,
+    var(--color-slate-900) 67%,
+    var(--accent) 67%,
+    var(--accent) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
 body {
   margin: 0;
   font-family:

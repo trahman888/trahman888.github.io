@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Maximize2, Minimize2 } from "lucide-react";
 import { profile } from "../data";
+import HeroName from "./HeroName";
 import { useCompressed } from "../contexts/compress-context.ts";
 import ThemeToggle from "./ThemeToggle";
 
@@ -72,7 +73,7 @@ export default function Navbar({ page }: { page?: string }) {
           className="text-sm font-semibold text-left tracking-tight text-slate-900 hover:text-slate-700 transition-colors"
           data-testid="nav-home-link"
         >
-          {profile.name}
+          <HeroName name={profile.name} />
           <span className="ml-2 text-slate-400 font-normal hidden sm:inline-block">
             · Research Scientist
           </span>
