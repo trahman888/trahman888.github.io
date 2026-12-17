@@ -9,14 +9,12 @@ export default function HeroName({ name }: HeroNameProps) {
 
   return (
     <span aria-label={name}>
-      <span className="hero-name-text" aria-hidden="true">{name.slice(0, iIndex)}</span>
+      <span aria-hidden="true">{name.slice(0, iIndex)}</span>
       <span className="relative inline-block" aria-hidden="true">
-        <span className="hero-name-text">{"ı"}</span>
-        <span className="absolute left-1/2 top-[-0.12em] -translate-x-1/2 text-[0.42em] leading-none text-[var(--accent)]">
-          ★
-        </span>
+        {"ı"}
+        <span className="absolute left-1/2 top-[0.15em] h-[0.16em] w-[0.16em] -translate-x-1/2 rounded-full bg-[var(--accent)]" />
       </span>
-      <span className="hero-name-text" aria-hidden="true">{name.slice(iIndex + 1)}</span>
+      <span aria-hidden="true">{name.slice(iIndex + 1)}</span>
     </span>
   );
 }
