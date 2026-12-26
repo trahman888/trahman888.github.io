@@ -1,11 +1,11 @@
 {
   "profileUrl": "https://scholar.google.com/citations?user=7GKKBLkAAAAJ&hl=en",
-  "lastUpdate": "2026-12-25T06:31:56.648208+00:00",
+  "lastUpdate": "2026-12-26T06:32:21.420796+00:00",
   "totals": {
-    "citations": 1183,
+    "citations": 1184,
     "citationsSince": {
       "year": 2022,
-      "value": 999
+      "value": 1000
     },
     "hIndex": 12,
     "hIndexSince": {
@@ -49,7 +49,7 @@
     },
     {
       "year": 2021,
-      "count": 113
+      "count": 114
     },
     {
       "year": 2022,
