@@ -124,7 +124,14 @@ function ProfileImage() {
           width={640}
           height={640}
           fetchPriority="high"
+          draggable={false}
+          onContextMenu={(event) => event.preventDefault()}
           className="h-full w-full object-cover"
+        />
+        <img
+          src="/favicon.svg"
+          alt=""
+          className="absolute bottom-3 right-3 h-[1.75rem] w-[1.75rem] rounded-md border border-slate-200 shadow-sm"
         />
       </div>
     );
