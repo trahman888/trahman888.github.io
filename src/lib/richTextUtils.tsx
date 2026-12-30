@@ -47,7 +47,7 @@ function tokenize(
 
 export function imageify(text: string) {
   return tokenize(text, IMAGE_RE, ([alt, url], key) => (
-    <img key={key} src={url} alt={alt} className={IMAGE_CLASS} />
+    <img key={key} src={url} alt={alt} width={800} height={600} loading="lazy" decoding="async" className={IMAGE_CLASS} />
   ));
 }
 

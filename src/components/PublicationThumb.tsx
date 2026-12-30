@@ -24,7 +24,10 @@ export function PublicationThumb({ pub, idx, shape = "square" }: { pub: Publicat
         <img
           src={pub.image ? pub.image.startsWith("http") ? pub.image : `/${pub.image}` : ""}
           alt={clearRich(pub.title)}
+          width={640}
+          height={360}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
       </div>

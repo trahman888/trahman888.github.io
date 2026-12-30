@@ -18,7 +18,7 @@ export const publications: Publication[] = [
     venueShort: "ECCV",
     year: 2026,
     categories: [PublicationCategory.MachineLearning, PublicationCategory.MultimodalLearning],
-    image: "images/pub/Activation-Outliers-Matter.png",
+    image: "images/pub/Activation-Outliers-Matter.webp",
     links: {
       arXiv: "https://arxiv.org/abs/2608.26581",
     },
@@ -31,7 +31,7 @@ export const publications: Publication[] = [
     venueShort: "UBC",
     year: 2026,
     categories: [PublicationCategory.MultimodalLearning],
-    image: "images/pub/All-in-One.png",
+    image: "images/pub/All-in-One.webp",
     links: {
       arXiv: "https://arxiv.org/abs/2604.12335",
     },

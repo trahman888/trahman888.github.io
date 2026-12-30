@@ -121,6 +121,9 @@ function ProfileImage() {
         <img
           src={profile.photo}
           alt={profile.name}
+          width={640}
+          height={640}
+          fetchPriority="high"
           className="h-full w-full object-cover"
         />
       </div>

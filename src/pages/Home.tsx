@@ -1,9 +1,9 @@
 import { Helmet } from "react-helmet-async";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import NoticeBar from "../components/NoticeBar";
 import Hero from "../components/Hero";
 import About from "../components/About";
-import Impact from "../components/Impact";
 import Publications from "../components/Publications";
 import News from "../components/News";
 import Awards from "../components/Awards";
@@ -11,6 +11,8 @@ import Footer from "../components/Footer";
 import type { PersonSchema } from "../lib/types";
 import { generateSchema } from "../data";
 import { getFirstAuthorPublications } from "../lib/utils";
+
+const Impact = lazy(() => import("../components/Impact"));
 
 export default function Home() {
   const schemaData = generateSchema() as PersonSchema;
@@ -54,7 +56,7 @@ export default function Home() {
         <main>
           <Hero />
           <About />
-          <Impact />
+          <DeferredImpact />
           <News />
           <Publications />
           <Awards />
@@ -62,5 +64,37 @@ export default function Home() {
         </main>
       </div>
     </>
+  );
+}
+
+function DeferredImpact() {
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={sentinelRef} className={shouldLoad ? undefined : "h-px"}>
+      {shouldLoad && (
+        <Suspense fallback={null}>
+          <Impact />
+        </Suspense>
+      )}
+    </div>
   );
 }

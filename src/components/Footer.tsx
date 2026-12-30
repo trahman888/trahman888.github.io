@@ -18,7 +18,7 @@ export default function Footer() {
           className="flex flex-col gap-3"
         >
           <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-slate-400">
-            <span className="text-slate-500">05</span>
+            <span className="text-slate-400">05</span>
             <span className="inline-block h-px w-8 bg-slate-700" />
             Contact
           </div>
@@ -33,7 +33,7 @@ export default function Footer() {
 
         <div className="mt-12 grid sm:grid-cols-2 gap-6">
           <div className="space-y-3" data-testid="contact-emails">
-            <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
+            <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
               Email
             </p>
             {profile.emails.map((e) => (
@@ -49,7 +49,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-3" data-testid="contact-links">
-            <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
+            <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
               Elsewhere
             </p>
             <div className="flex flex-wrap gap-2">
@@ -85,7 +85,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <footer className="mt-16 pt-8 border-t border-slate-800 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-slate-500">
+        <footer className="mt-16 pt-8 border-t border-slate-800 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-slate-400">
           <p>
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>
@@ -98,7 +98,7 @@ export default function Footer() {
               title="Asraful Karim's personal website"
               className="text-slate-400 hover:text-slate-200 transition-colors"
             >
-              <img src="https://miraz235.github.io/favicon.svg" alt="Asraful Karim" className="inline w-5 h-5 hover:scale-110 mr-1 opacity-75 hover:opacity-100 transition-opacity" />
+              <img src="https://miraz235.github.io/favicon.svg" alt="Asraful Karim" width={20} height={20} className="inline w-5 h-5 hover:scale-110 mr-1 opacity-75 hover:opacity-100 transition-opacity" />
             </a>{' '}&nbsp;
             &bull;&nbsp;{' '}
             <a
