@@ -14,6 +14,7 @@ import { RichText } from "../components/ui/RichText";
 import { PublicationLinks } from "../components/PublicationLinks.tsx";
 import { useCompressed } from "../contexts/compress-context.ts";
 import type { Publication } from "../lib/types";
+import { profile } from "../data";
 
 export default function Publication() {
   const { publicationId } = useParams();
@@ -50,17 +51,27 @@ function PublicationDetail({ publication }: { publication: Publication }) {
   const [activeSectionId, setActiveSectionId] = useState<string>(sections?.[0]?.id || "");
   const title = `${seo?.title || publication.title} · ${publication.venue} (${publication.year})`;
   const { compressed } = useCompressed();
+  const canonicalUrl = `${profile.url}publications/${publication.id}`;
+  const description = seo?.description || `${publication.title} — ${publication.venue} (${publication.year}).`;
+  const socialImage = new URL(publication.image || profile.photo, profile.url).href;
 
   return (
     <>
       <Helmet>
         <title>{title}</title>
-        <meta name="description" content={seo?.description || "Publication details"} />
-        {seo?.title && <meta property="og:title" content={seo.title} />}
-        {seo?.description && (
-          <meta property="og:description" content={seo.description} />
-        )}
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:alt" content={publication.title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={canonicalUrl} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImage} />
       </Helmet>
       <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-20 sm:py-28">
         <header className="flex flex-col gap-4 mb-8 pb-6">

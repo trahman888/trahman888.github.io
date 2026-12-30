@@ -36,11 +36,11 @@ export default function Home() {
         <meta property="og:description" content="Explore peer-reviewed research, ECCV/CVPR/ICLR publications, and computer vision projects by Tanzila Rahman." />
         <meta property="og:image" content={schemaData?.image || "https://trahman888.github.io/images/TanzilaRahman.webp"} />
 
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={schemaData?.url || "https://trahman888.github.io/"} />
-        <meta property="twitter:title" content={schemaData ? `${schemaData.name} — ${schemaData.jobTitle}` : "Tanzila Rahman — Senior Research Scientist | Generative AI"} />
-        <meta property="twitter:description" content="Senior Research Scientist researching computer vision, generative AI, and multimodal learning across vision, text, and audio." />
-        <meta property="twitter:image" content={schemaData?.image || "https://trahman888.github.io/images/TanzilaRahman.webp"} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={schemaData?.url || "https://trahman888.github.io/"} />
+        <meta name="twitter:title" content={schemaData ? `${schemaData.name} — ${schemaData.jobTitle}` : "Tanzila Rahman — Senior Research Scientist | Generative AI"} />
+        <meta name="twitter:description" content="Senior Research Scientist researching computer vision, generative AI, and multimodal learning across vision, text, and audio." />
+        <meta name="twitter:image" content={schemaData?.image || "https://trahman888.github.io/images/TanzilaRahman.webp"} />
         <title>{`${schemaData?.name || "Tanzila Rahman"} — ${schemaData?.jobTitle || "Senior Research Scientist"} | ${schemaData?.knowsAbout?.join(', ') || "Computer Vision, Generative AI"}`}</title>
         {schemaData && (
           <script type="application/ld+json">

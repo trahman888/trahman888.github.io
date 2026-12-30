@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trahman888.github.io/sitemap.xml
